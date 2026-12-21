@@ -1,0 +1,2730 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f5ee" />
+    <meta
+      name="description"
+      content="Manasa Manaswi Girijana Abhyudaya Seva Samstha works alongside communities to support cultural, educational and social wellbeing."
+    />
+    <title>Manasa Manaswi Girijana Abhyudaya Seva Samstha</title>
+    <link rel="icon" href="logo.jpeg" type="image/jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f6f7ee;
+        --paper-deep: #e8efdc;
+        --ink: #183a29;
+        --muted: #627465;
+        --green: #2d6941;
+        --green-dark: #153d29;
+        --green-light: #dfedcf;
+        --orange: #d5aa32;
+        --line: rgba(24, 58, 41, 0.14);
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: "DM Sans", sans-serif;
+        --display: "Manrope", sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 88px;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body.menu-open {
+        overflow: hidden;
+      }
+
+      button,
+      a {
+        font: inherit;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        color: inherit;
+      }
+
+      .skip-link {
+        position: absolute;
+        z-index: 20;
+        top: 10px;
+        left: 10px;
+        transform: translateY(-160%);
+        border-radius: 999px;
+        background: white;
+        padding: 12px 18px;
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .site-header {
+        position: sticky;
+        z-index: 10;
+        top: 0;
+        border-bottom: 1px solid rgba(28, 48, 40, 0.08);
+        background: rgba(246, 245, 238, 0.88);
+        backdrop-filter: blur(18px);
+      }
+
+      .header-inner {
+        width: min(1280px, calc(100% - 64px));
+        height: 82px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 220px;
+      }
+
+      .brand-mark {
+        width: 48px;
+        height: 48px;
+        flex: 0 0 auto;
+        overflow: hidden;
+        border: 1px solid rgba(28, 48, 40, 0.14);
+        border-radius: 50%;
+        background: white;
+      }
+
+      .brand-image {
+        display: block;
+        width: 100%;
+        height: 116%;
+        object-fit: cover;
+        object-position: center top;
+      }
+
+      .brand-copy {
+        display: grid;
+        gap: 2px;
+      }
+
+      .brand-name {
+        max-width: 245px;
+        font-family: var(--display);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.055em;
+        line-height: 1.3;
+        text-transform: uppercase;
+      }
+
+      .brand-subtitle {
+        color: var(--muted);
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .main-nav {
+        display: flex;
+        align-items: center;
+        gap: clamp(20px, 3vw, 42px);
+        color: #4a5b52;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .main-nav a {
+        transition: color 180ms ease;
+      }
+
+      .main-nav a:hover,
+      .main-nav a:focus-visible {
+        color: var(--orange);
+      }
+
+      .header-cta,
+      .button-primary,
+      .button-outline {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border: 0;
+        border-radius: 999px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 700;
+        transition:
+          background 180ms ease,
+          color 180ms ease,
+          transform 180ms ease;
+      }
+
+      .header-cta {
+        min-height: 43px;
+        padding: 0 19px;
+        background: var(--green);
+        color: white;
+        white-space: nowrap;
+      }
+
+      .button-primary {
+        padding: 0 23px;
+        background: var(--green);
+        color: white;
+      }
+
+      .button-outline {
+        border: 1px solid var(--line);
+        padding: 0 22px;
+        background: transparent;
+        color: var(--ink);
+      }
+
+      .header-cta:hover,
+      .button-primary:hover {
+        transform: translateY(-2px);
+        background: var(--green-dark);
+      }
+
+      .button-outline:hover {
+        transform: translateY(-2px);
+        border-color: var(--green);
+        background: white;
+      }
+
+      .button-arrow {
+        display: inline-block;
+        font-size: 17px;
+        line-height: 1;
+        transition: transform 180ms ease;
+      }
+
+      a:hover .button-arrow {
+        transform: translateX(3px);
+      }
+
+      .menu-toggle {
+        display: none;
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .menu-toggle svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        align-items: center;
+        min-height: calc(100vh - 82px);
+        min-height: calc(100svh - 82px);
+        padding: 78px 0 74px;
+      }
+
+      .hero::before {
+        position: absolute;
+        top: -190px;
+        right: -110px;
+        width: 620px;
+        height: 620px;
+        border: 1px solid rgba(36, 84, 63, 0.08);
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
+      }
+
+      .hero::after {
+        position: absolute;
+        top: -112px;
+        right: -32px;
+        width: 465px;
+        height: 465px;
+        border: 1px solid rgba(36, 84, 63, 0.08);
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
+      }
+
+      .hero-inner,
+      .section-inner,
+      .footer-inner {
+        width: min(1180px, calc(100% - 64px));
+        margin: 0 auto;
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1.02fr 0.98fr;
+        align-items: center;
+        gap: clamp(40px, 7vw, 100px);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.17em;
+        line-height: 1.5;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 24px;
+        height: 1px;
+        background: var(--orange);
+        content: "";
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      .hero h1 {
+        max-width: 680px;
+        margin: 23px 0 21px;
+        font-family: var(--display);
+        font-size: clamp(44px, 5.4vw, 74px);
+        font-weight: 600;
+        letter-spacing: -0.07em;
+        line-height: 1.035;
+      }
+
+      .hero h1 em {
+        color: var(--green);
+        font-family: var(--serif);
+        font-weight: 400;
+      }
+
+      .hero-description {
+        max-width: 500px;
+        margin-bottom: 29px;
+        color: var(--muted);
+        font-size: clamp(15px, 1.35vw, 17px);
+        line-height: 1.8;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .hero-note {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 37px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .note-icon {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid rgba(36, 84, 63, 0.22);
+        border-radius: 50%;
+        color: var(--green);
+      }
+
+      .note-icon svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .hero-visual {
+        position: relative;
+        min-height: 470px;
+        display: grid;
+        place-items: center;
+        isolation: isolate;
+      }
+
+      .visual-halo {
+        position: absolute;
+        z-index: -1;
+        width: min(100%, 470px);
+        aspect-ratio: 1;
+        border: 1px solid rgba(36, 84, 63, 0.17);
+        border-radius: 50%;
+      }
+
+      .visual-halo::before,
+      .visual-halo::after {
+        position: absolute;
+        border: 1px solid rgba(36, 84, 63, 0.12);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .visual-halo::before {
+        inset: 9%;
+      }
+
+      .visual-halo::after {
+        inset: 19%;
+      }
+
+      .three-stage {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+
+      .three-stage canvas {
+        width: 100%;
+        height: 100%;
+      }
+
+      .visual-caption {
+        position: absolute;
+        right: 3%;
+        bottom: 5%;
+        width: 204px;
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 16px 18px;
+        box-shadow: 0 16px 45px rgba(34, 54, 43, 0.1);
+        backdrop-filter: blur(12px);
+      }
+
+      .caption-label {
+        display: block;
+        margin-bottom: 7px;
+        color: var(--green);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .visual-caption strong {
+        display: block;
+        font-family: var(--display);
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+
+      .visual-caption span:last-child {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .location-pill {
+        position: absolute;
+        top: 10%;
+        left: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid rgba(28, 48, 40, 0.1);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.64);
+        padding: 9px 13px;
+        color: #59685f;
+        font-size: 11px;
+        font-weight: 600;
+        backdrop-filter: blur(8px);
+      }
+
+      .location-pill svg {
+        width: 14px;
+        height: 14px;
+        color: var(--orange);
+      }
+
+      .intro-band {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.28);
+      }
+
+      .intro-band-inner {
+        width: min(1180px, calc(100% - 64px));
+        min-height: 112px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 0.9fr 2fr;
+        align-items: center;
+        gap: 55px;
+      }
+
+      .intro-label {
+        color: var(--green);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      .intro-copy {
+        max-width: 750px;
+        margin: 0;
+        color: #526057;
+        font-family: var(--serif);
+        font-size: clamp(18px, 2vw, 23px);
+        line-height: 1.55;
+      }
+
+      .section {
+        padding: 116px 0;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 32px;
+        margin-bottom: 48px;
+      }
+
+      .section-heading h2 {
+        max-width: 650px;
+        margin: 16px 0 0;
+        font-family: var(--display);
+        font-size: clamp(34px, 4vw, 52px);
+        font-weight: 600;
+        letter-spacing: -0.06em;
+        line-height: 1.12;
+      }
+
+      .section-heading h2 em {
+        color: var(--green);
+        font-family: var(--serif);
+        font-weight: 400;
+      }
+
+      .section-lead {
+        max-width: 345px;
+        margin: 0 0 3px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.75;
+      }
+
+      .programs-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+
+      .program-card {
+        min-height: 262px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.35);
+        padding: 27px 26px 25px;
+        transition:
+          transform 220ms ease,
+          box-shadow 220ms ease,
+          border-color 220ms ease,
+          background 220ms ease;
+      }
+
+      .program-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(36, 84, 63, 0.28);
+        background: rgba(255, 255, 255, 0.8);
+        box-shadow: 0 18px 38px rgba(34, 54, 43, 0.07);
+      }
+
+      .program-icon {
+        width: 43px;
+        height: 43px;
+        display: grid;
+        place-items: center;
+        border-radius: 13px;
+        background: var(--green-light);
+        color: var(--green);
+      }
+
+      .program-icon svg {
+        width: 21px;
+        height: 21px;
+        stroke-width: 1.6;
+      }
+
+      .program-card:nth-child(3n + 2) .program-icon {
+        background: #f3e4d7;
+        color: #a25b3c;
+      }
+
+      .program-card:nth-child(3n) .program-icon {
+        background: #e9e5d2;
+        color: #777346;
+      }
+
+      .program-card h3 {
+        margin: 29px 0 9px;
+        font-family: var(--display);
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+      }
+
+      .program-card p {
+        max-width: 315px;
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.72;
+      }
+
+      .story-section {
+        overflow: hidden;
+        background: var(--green-dark);
+        color: #f5f2e7;
+      }
+
+      .story-grid {
+        display: grid;
+        grid-template-columns: 0.94fr 1.06fr;
+        align-items: center;
+        gap: clamp(48px, 8vw, 112px);
+      }
+
+      .story-copy .eyebrow {
+        color: #c5d6c1;
+      }
+
+      .story-copy h2 {
+        max-width: 540px;
+        margin: 20px 0 19px;
+        font-family: var(--display);
+        font-size: clamp(36px, 4.4vw, 57px);
+        font-weight: 500;
+        letter-spacing: -0.065em;
+        line-height: 1.1;
+      }
+
+      .story-copy h2 em {
+        color: #d7a47c;
+        font-family: var(--serif);
+        font-weight: 400;
+      }
+
+      .story-copy > p {
+        max-width: 470px;
+        margin-bottom: 27px;
+        color: rgba(245, 242, 231, 0.7);
+        font-size: 14px;
+        line-height: 1.85;
+      }
+
+      .story-copy .button-outline {
+        border-color: rgba(245, 242, 231, 0.34);
+        color: #f5f2e7;
+      }
+
+      .story-copy .button-outline:hover {
+        border-color: #f5f2e7;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .values-panel {
+        position: relative;
+        border: 1px solid rgba(245, 242, 231, 0.17);
+        border-radius: 20px;
+        background:
+          radial-gradient(ellipse at 82% 13%, rgba(166, 189, 147, 0.18), transparent 35%),
+          rgba(255, 255, 255, 0.035);
+        padding: 36px;
+      }
+
+      .values-panel::after {
+        position: absolute;
+        right: -34px;
+        bottom: -34px;
+        width: 124px;
+        height: 124px;
+        border: 1px solid rgba(213, 164, 124, 0.28);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .values-title {
+        margin-bottom: 18px;
+        color: #d7a47c;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+      }
+
+      .value-row {
+        display: grid;
+        grid-template-columns: 38px 1fr;
+        gap: 14px;
+        border-top: 1px solid rgba(245, 242, 231, 0.14);
+        padding: 18px 0;
+      }
+
+      .value-number {
+        color: #a6bd93;
+        font-family: var(--serif);
+        font-size: 17px;
+      }
+
+      .value-row h3 {
+        margin: 0 0 5px;
+        font-family: var(--display);
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      .value-row p {
+        margin: 0;
+        color: rgba(245, 242, 231, 0.62);
+        font-size: 12px;
+        line-height: 1.65;
+      }
+
+      .leadership-card {
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+        border: 2px solid #2d6941;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow:
+          0 0 0 3px rgba(45, 105, 65, 0.13),
+          0 16px 42px rgba(27, 61, 39, 0.07);
+      }
+
+      .leadership-card--alternate {
+        grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+        grid-template-areas: "content portrait";
+        margin-top: 16px;
+        border-color: #b78423;
+        box-shadow:
+          0 0 0 3px rgba(183, 132, 35, 0.16),
+          0 16px 42px rgba(27, 61, 39, 0.07);
+        background:
+          radial-gradient(ellipse at 8% 92%, rgba(213, 170, 50, 0.12), transparent 34%),
+          rgba(255, 255, 255, 0.82);
+      }
+
+      .leadership-card--alternate .leadership-photo {
+        grid-area: portrait;
+      }
+
+      .leadership-card--alternate .leadership-content {
+        grid-area: content;
+      }
+
+      .leadership-photo {
+        position: relative;
+        width: min(100%, 350px);
+        height: auto;
+        aspect-ratio: 1;
+        align-self: center;
+        justify-self: center;
+        overflow: hidden;
+        border: 6px solid rgba(213, 170, 50, 0.62);
+        border-radius: 50%;
+        background: var(--green-light);
+        box-shadow: 0 14px 34px rgba(27, 61, 39, 0.13);
+      }
+
+      .leadership-photo img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 18%;
+      }
+
+      .leadership-content {
+        display: flex;
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(30px, 5vw, 64px);
+      }
+
+      .leadership-badge {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid rgba(45, 105, 65, 0.16);
+        border-radius: 999px;
+        background: var(--green-light);
+        padding: 8px 12px;
+        color: var(--green-dark);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .leadership-content h3 {
+        margin: 20px 0 6px;
+        color: var(--green-dark);
+        font-family: var(--display);
+        font-size: clamp(32px, 4vw, 46px);
+        font-weight: 600;
+        letter-spacing: -0.06em;
+        line-height: 1.1;
+        background-image: linear-gradient(100deg, #17623b 0%, #367d43 48%, #b7791f 100%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .leadership-content h3::after,
+      .committee-name::after {
+        display: block;
+        width: 72px;
+        height: 4px;
+        margin-top: 9px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #17623b 0%, #4b9a50 52%, #d59a28 100%);
+        content: "";
+      }
+
+      .leadership-title {
+        margin: 0 0 17px;
+        color: var(--green);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .leadership-title span {
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .leadership-bio {
+        max-width: 500px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      .responsibility-label {
+        margin-top: 23px;
+        color: var(--ink);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .responsibility-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 11px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .responsibility-list li {
+        border: 1px solid rgba(24, 58, 41, 0.1);
+        border-radius: 999px;
+        background: rgba(223, 237, 207, 0.45);
+        padding: 8px 11px;
+        color: #536b57;
+        font-size: 10px;
+        font-weight: 600;
+      }
+
+      .secretary-card {
+        min-height: 340px;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 330px;
+        grid-template-areas: "content portrait";
+        margin-top: 16px;
+        border: 2px solid #d5aa32;
+        border-radius: 20px;
+        background: var(--green-dark);
+        color: #f5f2e7;
+        box-shadow:
+          0 0 0 3px rgba(213, 170, 50, 0.17),
+          0 16px 42px rgba(27, 61, 39, 0.09);
+      }
+
+      .secretary-content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        grid-area: content;
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding: 38px clamp(28px, 5vw, 58px);
+      }
+
+      .secretary-content::after {
+        position: absolute;
+        z-index: -1;
+        top: -110px;
+        right: 12%;
+        width: 240px;
+        height: 240px;
+        border: 1px solid rgba(213, 170, 50, 0.18);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .secretary-label {
+        color: #e4c453;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      .secretary-content h3 {
+        margin: 17px 0 6px;
+        color: #fffdf6;
+        font-family: var(--display);
+        font-size: clamp(30px, 3.8vw, 43px);
+        font-weight: 600;
+        letter-spacing: -0.06em;
+        line-height: 1.1;
+        background-image: linear-gradient(100deg, #f4d15d 0%, #fff8dc 48%, #c3e6ab 100%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .secretary-content h3::after {
+        display: block;
+        width: 72px;
+        height: 4px;
+        margin-top: 9px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #f4d15d 0%, #fff8dc 48%, #c3e6ab 100%);
+        content: "";
+      }
+
+      .secretary-title {
+        margin: 0 0 14px;
+        color: #d7e8c4;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .secretary-bio {
+        max-width: 550px;
+        margin: 0;
+        color: rgba(245, 242, 231, 0.72);
+        font-size: 12px;
+        line-height: 1.8;
+      }
+
+      .secretary-duties {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 20px;
+      }
+
+      .secretary-duties span {
+        border: 1px solid rgba(245, 242, 231, 0.2);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.07);
+        padding: 8px 10px;
+        color: rgba(245, 242, 231, 0.85);
+        font-size: 9px;
+        font-weight: 600;
+      }
+
+      .secretary-photo {
+        position: relative;
+        width: min(100%, 320px);
+        height: auto;
+        aspect-ratio: 1;
+        align-self: center;
+        justify-self: center;
+        overflow: hidden;
+        grid-area: portrait;
+        border: 5px solid rgba(213, 170, 50, 0.68);
+        border-radius: 50%;
+        background: var(--green-light);
+      }
+
+      .secretary-photo::before {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(21, 61, 41, 0.24), transparent 35%);
+        content: "";
+      }
+
+      .secretary-photo img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 24%;
+      }
+
+      .committee-card {
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+        grid-template-areas: "portrait content";
+        gap: 18px;
+        margin-top: 16px;
+        border: 2px solid #2d6941;
+        border-radius: 20px;
+        background:
+          radial-gradient(ellipse at 92% 8%, rgba(213, 170, 50, 0.16), transparent 34%),
+          #e8efdc;
+        padding: 16px;
+        box-shadow: 0 0 0 3px rgba(45, 105, 65, 0.13), 0 12px 28px rgba(27, 61, 39, 0.08);
+      }
+
+      .committee-card--alternate {
+        grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+        grid-template-areas: "content portrait";
+        border-color: #b78423;
+        box-shadow: 0 0 0 3px rgba(183, 132, 35, 0.16), 0 12px 28px rgba(27, 61, 39, 0.08);
+        background:
+          radial-gradient(ellipse at 8% 92%, rgba(213, 170, 50, 0.14), transparent 34%),
+          #f0eddd;
+      }
+
+      .committee-photo {
+        position: relative;
+        width: min(100%, 320px);
+        height: auto;
+        aspect-ratio: 1;
+        align-self: center;
+        justify-self: center;
+        overflow: hidden;
+        grid-area: portrait;
+        border: 6px solid rgba(255, 255, 255, 0.82);
+        border-radius: 50%;
+        background: white;
+        box-shadow: 0 12px 28px rgba(27, 61, 39, 0.12);
+      }
+
+      .committee-photo img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 20%;
+      }
+
+      .committee-card--alternate .committee-photo {
+        border-color: rgba(213, 170, 50, 0.65);
+      }
+
+      .committee-content {
+        display: flex;
+        grid-area: content;
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding: 28px clamp(18px, 3.5vw, 46px);
+      }
+
+      .committee-badge {
+        border: 1px solid rgba(45, 105, 65, 0.17);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.62);
+        padding: 8px 11px;
+        color: var(--green-dark);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .committee-name {
+        margin: 18px 0 7px;
+        color: var(--green-dark);
+        font-family: var(--display);
+        font-size: clamp(27px, 3.2vw, 39px);
+        font-weight: 700;
+        letter-spacing: -0.065em;
+        line-height: 1.05;
+        background-image: linear-gradient(100deg, #17623b 0%, #367d43 48%, #b7791f 100%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .committee-title {
+        margin: 0 0 14px;
+        color: var(--green);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .committee-title span {
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .committee-bio {
+        max-width: 520px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+      }
+
+      .committee-responsibilities {
+        margin-top: 18px;
+      }
+
+      .committee-responsibilities li {
+        background: rgba(255, 255, 255, 0.56);
+        color: #536b57;
+      }
+
+      .gallery-section {
+        padding-top: 108px;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 14px;
+      }
+
+      .photo-card {
+        min-width: 0;
+        overflow: hidden;
+        margin: 0;
+        border: 1px solid rgba(24, 58, 41, 0.12);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.72);
+        box-shadow: 0 12px 32px rgba(27, 61, 39, 0.055);
+        transition:
+          transform 220ms ease,
+          box-shadow 220ms ease,
+          border-color 220ms ease;
+      }
+
+      .photo-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(45, 105, 65, 0.32);
+        box-shadow: 0 18px 38px rgba(27, 61, 39, 0.11);
+      }
+
+      .photo-card--banner {
+        grid-column: 1 / span 2;
+        grid-row: 1;
+      }
+
+      .photo-card--poster {
+        display: grid;
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        grid-template-rows: minmax(0, 1fr) auto;
+      }
+
+      .photo-card--planting {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      .photo-card--community {
+        grid-column: 2;
+        grid-row: 2;
+      }
+
+      .photo-frame {
+        overflow: hidden;
+        background: var(--green-light);
+      }
+
+      .photo-frame img {
+        display: block;
+        width: 100%;
+        height: auto;
+        transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+
+      .photo-card:hover .photo-frame img {
+        transform: scale(1.025);
+      }
+
+      .photo-card--poster .photo-frame {
+        min-height: 0;
+        display: grid;
+        place-items: center;
+        background: #e9efdc;
+      }
+
+      .photo-card--poster .photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .photo-caption {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 16px 16px;
+      }
+
+      .photo-index {
+        padding-top: 1px;
+        color: var(--green);
+        font-family: var(--serif);
+        font-size: 15px;
+      }
+
+      .photo-caption strong {
+        display: block;
+        font-family: var(--display);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .photo-caption span {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.55;
+      }
+
+      @media (max-width: 760px) {
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .photo-card--banner,
+        .photo-card--poster,
+        .photo-card--planting,
+        .photo-card--community {
+          grid-column: auto;
+          grid-row: auto;
+        }
+
+        .photo-card--banner .photo-frame,
+        .photo-card--planting .photo-frame,
+        .photo-card--community .photo-frame {
+          aspect-ratio: 1.72;
+        }
+
+        .photo-card--banner .photo-frame img,
+        .photo-card--planting .photo-frame img,
+        .photo-card--community .photo-frame img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        .photo-card--poster .photo-frame {
+          height: min(112vw, 460px);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .gallery-grid {
+          gap: 10px;
+        }
+
+        .photo-card {
+          border-radius: 14px;
+        }
+
+        .photo-caption {
+          padding: 12px 13px 14px;
+        }
+      }
+
+      .contact-section {
+        padding: 0 0 112px;
+      }
+
+      .contact-card {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        border-radius: 22px;
+        background: var(--paper-deep);
+        padding: 46px 52px;
+      }
+
+      .contact-card::after {
+        position: absolute;
+        top: -135px;
+        right: 19%;
+        width: 300px;
+        height: 300px;
+        border: 1px solid rgba(36, 84, 63, 0.13);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .contact-copy {
+        position: relative;
+        z-index: 1;
+      }
+
+      .contact-copy .eyebrow {
+        font-size: 9px;
+      }
+
+      .contact-copy h2 {
+        max-width: 570px;
+        margin: 13px 0 9px;
+        font-family: var(--display);
+        font-size: clamp(28px, 3.2vw, 40px);
+        font-weight: 600;
+        letter-spacing: -0.055em;
+        line-height: 1.15;
+      }
+
+      .contact-copy p {
+        max-width: 540px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .contact-action {
+        position: relative;
+        z-index: 1;
+        flex: 0 0 auto;
+      }
+
+      .location-section {
+        padding: 0 0 112px;
+      }
+
+      .location-card {
+        min-height: 420px;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 0.82fr 1.18fr;
+        border: 1px solid rgba(24, 58, 41, 0.12);
+        border-radius: 22px;
+        background: white;
+        box-shadow: 0 18px 48px rgba(27, 61, 39, 0.08);
+      }
+
+      .location-copy {
+        display: flex;
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        background:
+          radial-gradient(ellipse at 100% 0%, rgba(213, 170, 50, 0.12), transparent 42%),
+          var(--paper-deep);
+        padding: 42px clamp(28px, 4vw, 52px);
+      }
+
+      .location-copy h2 {
+        margin: 18px 0 16px;
+        font-family: var(--display);
+        font-size: clamp(29px, 3.2vw, 40px);
+        font-weight: 600;
+        letter-spacing: -0.06em;
+        line-height: 1.13;
+      }
+
+      .location-address {
+        margin: 0;
+        color: #485e4c;
+        font-size: 14px;
+        font-style: normal;
+        line-height: 1.8;
+      }
+
+      .location-area {
+        margin: 13px 0 22px;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      .location-copy .button-primary {
+        min-height: 44px;
+      }
+
+      .map-frame {
+        position: relative;
+        min-width: 0;
+        min-height: 420px;
+        background: #e6eddf;
+      }
+
+      .map-frame iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .map-open-link {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        display: inline-flex;
+        min-height: 40px;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid rgba(24, 58, 41, 0.12);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.94);
+        padding: 0 14px;
+        box-shadow: 0 5px 16px rgba(20, 45, 28, 0.1);
+        color: var(--green-dark);
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .map-open-link svg {
+        width: 15px;
+        height: 15px;
+        color: var(--green);
+      }
+
+      .map-open-link:hover {
+        background: white;
+        transform: translateY(-1px);
+      }
+
+      .site-footer {
+        background: #172f25;
+        color: rgba(245, 242, 231, 0.76);
+        padding: 52px 0 26px;
+      }
+
+      .footer-main {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr 0.8fr;
+        gap: 60px;
+        padding-bottom: 40px;
+      }
+
+      .footer-brand {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+      }
+
+      .footer-brand .brand-mark {
+        background: white;
+      }
+
+      .footer-brand-name {
+        max-width: 310px;
+        margin: 3px 0 9px;
+        color: #f5f2e7;
+        font-family: var(--display);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.035em;
+        line-height: 1.55;
+        text-transform: uppercase;
+      }
+
+      .footer-description {
+        max-width: 330px;
+        margin: 0;
+        color: rgba(245, 242, 231, 0.6);
+        font-size: 12px;
+        line-height: 1.7;
+      }
+
+      .footer-column h3 {
+        margin: 0 0 17px;
+        color: #d7a47c;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      .footer-column a,
+      .footer-column p {
+        display: block;
+        max-width: 270px;
+        margin: 0 0 11px;
+        color: rgba(245, 242, 231, 0.68);
+        font-size: 12px;
+        line-height: 1.65;
+      }
+
+      .footer-column a:hover {
+        color: white;
+      }
+
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        border-top: 1px solid rgba(245, 242, 231, 0.14);
+        padding-top: 20px;
+        color: rgba(245, 242, 231, 0.45);
+        font-size: 10px;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 650ms ease,
+          transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 980px) {
+        .hero-inner {
+          gap: 28px;
+        }
+
+        .hero-visual {
+          min-height: 390px;
+        }
+
+        .visual-caption {
+          right: 0;
+          bottom: 2%;
+        }
+
+        .section {
+          padding: 92px 0;
+        }
+
+        .program-card {
+          min-height: 280px;
+          padding: 24px 21px;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .site-header {
+          backdrop-filter: none;
+        }
+
+        .hero {
+          min-height: calc(100vh - 72px);
+          min-height: calc(100svh - 72px);
+        }
+
+        .header-inner {
+          height: 72px;
+        }
+
+        .brand {
+          min-width: 0;
+        }
+
+        .header-cta {
+          display: none;
+        }
+
+        .menu-toggle {
+          display: inline-flex;
+          position: relative;
+          z-index: 12;
+        }
+
+        .main-nav {
+          position: fixed;
+          z-index: 11;
+          inset: 0;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: center;
+          gap: 25px;
+          background: var(--paper);
+          padding: 40px max(32px, calc((100vw - 560px) / 2));
+          font-family: var(--display);
+          font-size: clamp(26px, 8vw, 38px);
+          font-weight: 600;
+          opacity: 0;
+          pointer-events: none;
+          transform: translateY(-10px);
+          transition:
+            opacity 180ms ease,
+            transform 180ms ease;
+        }
+
+        .main-nav.is-open {
+          opacity: 1;
+          pointer-events: auto;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 760px) {
+        .header-inner,
+        .hero-inner,
+        .section-inner,
+        .footer-inner,
+        .intro-band-inner {
+          width: min(100% - 40px, 560px);
+        }
+
+        .header-inner {
+          height: 72px;
+        }
+
+        .brand-name {
+          max-width: 200px;
+          font-size: 10px;
+        }
+
+        .brand-subtitle {
+          font-size: 9px;
+        }
+
+        .hero {
+          padding: 58px 0 48px;
+        }
+
+        .hero-inner {
+          grid-template-columns: 1fr;
+          gap: 5px;
+        }
+
+        .hero h1 {
+          max-width: 590px;
+          font-size: clamp(46px, 11vw, 68px);
+        }
+
+        .hero-description {
+          max-width: 530px;
+        }
+
+        .hero-visual {
+          min-height: min(88vw, 430px);
+          margin: 5px -5px 0;
+        }
+
+        .visual-halo {
+          width: min(88vw, 420px);
+        }
+
+        .location-pill {
+          top: 5%;
+          left: 1%;
+        }
+
+        .visual-caption {
+          right: 1%;
+          bottom: 2%;
+        }
+
+        .intro-band-inner {
+          min-height: auto;
+          grid-template-columns: 1fr;
+          gap: 12px;
+          padding: 24px 0;
+        }
+
+        .section {
+          padding: 78px 0;
+        }
+
+        .section-heading {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 15px;
+          margin-bottom: 32px;
+        }
+
+        .section-heading h2 {
+          font-size: clamp(36px, 9vw, 48px);
+        }
+
+        .section-lead {
+          max-width: 490px;
+        }
+
+        .programs-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .program-card {
+          min-height: 260px;
+        }
+
+        .story-grid {
+          grid-template-columns: 1fr;
+          gap: 35px;
+        }
+
+        .story-copy h2 {
+          max-width: 560px;
+        }
+
+        .leadership-card {
+          grid-template-columns: 1fr;
+        }
+
+        .leadership-card--alternate {
+          grid-template-areas:
+            "portrait"
+            "content";
+        }
+
+        .leadership-photo {
+          width: min(82vw, 360px);
+          height: auto;
+          min-height: 0;
+          margin: 24px auto 0;
+        }
+
+        .leadership-content {
+          padding: 32px 28px;
+        }
+
+        .secretary-card {
+          grid-template-columns: 1fr;
+          grid-template-areas:
+            "portrait"
+            "content";
+        }
+
+        .secretary-photo {
+          width: min(82vw, 340px);
+          height: auto;
+          min-height: 0;
+          margin: 20px auto 0;
+        }
+
+        .secretary-content {
+          padding: 32px 28px;
+        }
+
+        .committee-card {
+          grid-template-columns: 1fr;
+          grid-template-areas:
+            "portrait"
+            "content";
+          gap: 4px;
+        }
+
+        .committee-card--alternate {
+          grid-template-areas:
+            "portrait"
+            "content";
+        }
+
+        .committee-photo {
+          width: min(84vw, 340px);
+          height: auto;
+          min-height: 0;
+          margin: 10px auto 0;
+        }
+
+        .committee-content {
+          padding: 28px 20px 24px;
+        }
+
+        .contact-section {
+          padding-bottom: 78px;
+        }
+
+        .contact-card {
+          align-items: flex-start;
+          flex-direction: column;
+          padding: 35px 28px;
+        }
+
+        .location-section {
+          padding-bottom: 78px;
+        }
+
+        .location-card {
+          grid-template-columns: 1fr;
+        }
+
+        .location-copy {
+          padding: 34px 28px;
+        }
+
+        .map-frame {
+          min-height: 360px;
+        }
+
+        .footer-main {
+          grid-template-columns: 1fr 1fr;
+          gap: 38px 30px;
+        }
+
+        .footer-main > :first-child {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .header-inner,
+        .hero-inner,
+        .section-inner,
+        .footer-inner,
+        .intro-band-inner {
+          width: calc(100% - 36px);
+        }
+
+        .brand-mark {
+          width: 44px;
+          height: 44px;
+        }
+
+        .brand-name {
+          max-width: 185px;
+          font-size: 9px;
+        }
+
+        .hero {
+          padding: 30px 0 24px;
+        }
+
+        .hero h1 {
+          margin: 16px 0;
+          font-size: clamp(42px, 11.5vw, 50px);
+        }
+
+        .hero-description {
+          margin-bottom: 20px;
+          font-size: 14px;
+        }
+
+        .hero-note {
+          margin-top: 24px;
+        }
+
+        .hero-visual {
+          min-height: min(74vw, 290px);
+        }
+
+        .visual-halo {
+          width: min(74vw, 290px);
+        }
+
+        .visual-caption {
+          width: 185px;
+          padding: 13px 14px;
+        }
+
+        .location-pill {
+          font-size: 10px;
+        }
+
+        .hero-actions > a {
+          flex: 1 1 auto;
+        }
+
+        .programs-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .program-card {
+          min-height: 0;
+        }
+
+        .program-card h3 {
+          margin-top: 21px;
+        }
+
+        .values-panel {
+          padding: 27px 22px;
+        }
+
+        .leadership-content {
+          padding: 28px 22px;
+        }
+
+        .secretary-content {
+          padding: 28px 22px;
+        }
+
+        .committee-card {
+          gap: 0;
+          padding: 10px;
+        }
+
+        .committee-content {
+          padding: 24px 12px 18px;
+        }
+
+        .contact-card {
+          padding: 30px 22px;
+        }
+
+        .location-copy {
+          padding: 30px 22px;
+        }
+
+        .map-frame {
+          min-height: 300px;
+        }
+
+        .footer-main {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .footer-main > :first-child {
+          grid-column: auto;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          gap: 8px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="root"></div>
+    <script type="text/babel">
+      const { useEffect, useRef, useState } = React;
+
+      const iconPaths = {
+        sprout: <><path d="M12 21v-9" /><path d="M12 12C8 12 5 9.5 5 5c4.5 0 7 2.5 7 7Z" /><path d="M12 15c0-4 2.5-7 7-7 0 4.5-2.5 7-7 7Z" /></>,
+        book: <><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z" /><path d="M4 16.5A2.5 2.5 0 0 1 6.5 14H20" /><path d="M8 7h8M8 10h7" /></>,
+        hands: <><path d="M7 11 4.5 8.5a1.8 1.8 0 0 0-2.5 2.6l5.5 6.1A4 4 0 0 0 10.5 19H15a4 4 0 0 0 3.2-1.6l3.5-4.7a1.9 1.9 0 0 0-3-2.3L16 13" /><path d="m8 12 2.3-2.3a2.4 2.4 0 0 1 3.4 0l2.4 2.4-2.3 2.3" /><path d="m7 6 2-2M17 6l-2-2M12 5V2" /></>,
+        people: <><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></>,
+        heart: <><path d="M20.8 8.7c0 5.2-8.8 10.3-8.8 10.3S3.2 13.9 3.2 8.7A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.3Z" /><path d="M8 12h2l1.2-2.2 2 4.4 1.3-2.2H16" /></>,
+        home: <><path d="m3 10 9-7 9 7" /><path d="M5 9v11h14V9M9 20v-6h6v6" /></>,
+        pin: <><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
+        leaf: <><path d="M20 4c-9 0-15 4-15 11a5 5 0 0 0 5 5c7 0 11-7 10-16Z" /><path d="M5 20c2.5-4.5 6-7.5 11-10" /></>,
+        photo: <><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="8.5" cy="9" r="1.5" /><path d="m21 15-5-5L5 20" /></>,
+        menu: <><path d="M4 7h16M4 12h16M4 17h16" /></>,
+        close: <><path d="m6 6 12 12M18 6 6 18" /></>,
+        arrow: <><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>,
+      };
+
+      function Icon({ name, className = "" }) {
+        return (
+          <svg
+            aria-hidden="true"
+            className={className}
+            fill="none"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            viewBox="0 0 24 24"
+          >
+            {iconPaths[name]}
+          </svg>
+        );
+      }
+
+      function ThreeArtwork() {
+        const mountRef = useRef(null);
+
+        useEffect(() => {
+          let renderer;
+          let frameId;
+          let resizeObserver;
+          let cleanup = () => {};
+          let cancelled = false;
+
+          async function createScene() {
+            try {
+              const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.166.1/build/three.module.js");
+              if (cancelled || !mountRef.current) return;
+
+              const earthTexture = await new THREE.TextureLoader().loadAsync("./earth-texture.jpg");
+              earthTexture.colorSpace = THREE.SRGBColorSpace;
+              if (cancelled || !mountRef.current) {
+                earthTexture.dispose();
+                return;
+              }
+
+              const host = mountRef.current;
+              const scene = new THREE.Scene();
+              const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+              camera.position.set(0, 0, 8.5);
+              renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+              renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+              renderer.setSize(host.clientWidth, host.clientHeight);
+              renderer.outputColorSpace = THREE.SRGBColorSpace;
+              renderer.toneMapping = THREE.ACESFilmicToneMapping;
+              renderer.toneMappingExposure = 1.2;
+              host.appendChild(renderer.domElement);
+
+              const group = new THREE.Group();
+              scene.add(group);
+              scene.add(new THREE.AmbientLight(0xffffff, 1.2));
+
+              const keyLight = new THREE.PointLight(0xe4c49b, 35, 14);
+              keyLight.position.set(-3.5, 3.5, 5);
+              scene.add(keyLight);
+
+              const greenLight = new THREE.PointLight(0x5ca77a, 25, 12);
+              greenLight.position.set(3, -2, 2);
+              scene.add(greenLight);
+
+              const earth = new THREE.Mesh(
+                new THREE.SphereGeometry(1.48, 96, 64),
+                new THREE.MeshStandardMaterial({
+                  map: earthTexture,
+                  emissive: 0xffffff,
+                  emissiveMap: earthTexture,
+                  emissiveIntensity: 0.55,
+                  roughness: 0.92,
+                  metalness: 0.01,
+                }),
+              );
+              earth.rotation.z = 0.24;
+              group.add(earth);
+
+              const atmosphere = new THREE.Mesh(
+                new THREE.SphereGeometry(1.53, 64, 48),
+                new THREE.MeshBasicMaterial({
+                  color: 0x91cafa,
+                  transparent: true,
+                  opacity: 0.12,
+                  side: THREE.BackSide,
+                  depthWrite: false,
+                }),
+              );
+              group.add(atmosphere);
+
+              const ringMaterial = new THREE.MeshBasicMaterial({
+                color: 0x91ae58,
+                transparent: true,
+                opacity: 0.58,
+              });
+              const ringOne = new THREE.Mesh(new THREE.TorusGeometry(2.12, 0.009, 8, 160), ringMaterial);
+              ringOne.rotation.set(1.08, 0.26, -0.3);
+              group.add(ringOne);
+
+              const ringTwo = new THREE.Mesh(
+                new THREE.TorusGeometry(1.92, 0.006, 8, 160),
+                new THREE.MeshBasicMaterial({ color: 0xe3bd45, transparent: true, opacity: 0.64 }),
+              );
+              ringTwo.rotation.set(0.37, 1.05, 0.32);
+              group.add(ringTwo);
+
+              const dotGeometry = new THREE.SphereGeometry(0.055, 14, 14);
+              [
+                { position: [-2.12, 0.16, 0.65], color: 0xe0b83b, size: 1.15 },
+                { position: [1.73, 1.18, -0.22], color: 0xf0d88b, size: 1 },
+                { position: [1.3, -1.65, 0.5], color: 0x8eaa76, size: 0.8 },
+                { position: [-1.25, -1.5, -0.15], color: 0xd79c6f, size: 0.75 },
+              ].forEach(({ position, color, size }) => {
+                const dot = new THREE.Mesh(
+                  dotGeometry,
+                  new THREE.MeshBasicMaterial({ color }),
+                );
+                dot.position.set(...position);
+                dot.scale.setScalar(size);
+                group.add(dot);
+              });
+
+              const seed = new THREE.BufferGeometry();
+              const seedPoints = [];
+              for (let i = 0; i < 260; i += 1) {
+                const y = 1 - (i / 259) * 2;
+                const radius = Math.sqrt(1 - y * y);
+                const theta = Math.PI * (3 - Math.sqrt(5)) * i;
+                seedPoints.push(
+                  Math.cos(theta) * radius * 2.48,
+                  y * 2.48,
+                  Math.sin(theta) * radius * 2.48,
+                );
+              }
+              seed.setAttribute("position", new THREE.Float32BufferAttribute(seedPoints, 3));
+              const particles = new THREE.Points(
+                seed,
+                new THREE.PointsMaterial({
+                  color: 0x718567,
+                  size: 0.022,
+                  transparent: true,
+                  opacity: 0.64,
+                  sizeAttenuation: true,
+                }),
+              );
+              group.add(particles);
+
+              const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              let pointerX = 0;
+              let pointerY = 0;
+              const onPointerMove = (event) => {
+                const rect = host.getBoundingClientRect();
+                pointerX = ((event.clientX - rect.left) / rect.width - 0.5) * 0.22;
+                pointerY = ((event.clientY - rect.top) / rect.height - 0.5) * 0.16;
+              };
+              host.addEventListener("pointermove", onPointerMove, { passive: true });
+
+              const onResize = () => {
+                const width = host.clientWidth;
+                const height = host.clientHeight;
+                if (!width || !height) return;
+                renderer.setSize(width, height);
+                camera.aspect = width / height;
+                camera.updateProjectionMatrix();
+              };
+              resizeObserver = new ResizeObserver(onResize);
+              resizeObserver.observe(host);
+
+              const clock = new THREE.Clock();
+              const render = () => {
+                const elapsed = clock.getElapsedTime();
+                if (!reducedMotion) {
+                  group.rotation.y += 0.0015;
+                  group.rotation.x += (pointerY - group.rotation.x) * 0.018;
+                  group.rotation.z += (pointerX - group.rotation.z) * 0.018;
+                  particles.rotation.y = -elapsed * 0.025;
+                }
+                renderer.render(scene, camera);
+                if (!reducedMotion) frameId = requestAnimationFrame(render);
+              };
+              render();
+
+              cleanup = () => {
+                cancelAnimationFrame(frameId);
+                resizeObserver?.disconnect();
+                host.removeEventListener("pointermove", onPointerMove);
+                scene.traverse((object) => {
+                  if (object.geometry) object.geometry.dispose();
+                  if (object.material) {
+                    const disposeMaterial = (material) => {
+                      material.map?.dispose();
+                      material.dispose();
+                    };
+                    if (Array.isArray(object.material)) object.material.forEach(disposeMaterial);
+                    else disposeMaterial(object.material);
+                  }
+                });
+                renderer.dispose();
+                renderer.domElement.remove();
+              };
+            } catch (error) {
+              console.error("The 3D artwork could not be loaded.", error);
+            }
+          }
+
+          createScene();
+          return () => {
+            cancelled = true;
+            cleanup();
+          };
+        }, []);
+
+        return <div ref={mountRef} className="three-stage" aria-hidden="true" />;
+      }
+
+      const programs = [
+        {
+          icon: "book",
+          title: "Learning & opportunity",
+          body: "Support educational wellbeing and the spaces—such as libraries and community halls—that bring learning closer to people.",
+        },
+        {
+          icon: "sprout",
+          title: "Livelihood & dignity",
+          body: "Encourage sustainable livelihoods and practical support that can help families build greater economic confidence.",
+        },
+        {
+          icon: "hands",
+          title: "Women & families",
+          body: "Stand alongside women and dependent families through encouragement, cooperation and assistance.",
+        },
+        {
+          icon: "people",
+          title: "Community wellbeing",
+          body: "Promote social and cultural welfare, safeguard community interests and help make everyday life a little lighter.",
+        },
+        {
+          icon: "heart",
+          title: "Care across generations",
+          body: "Recognise the needs of older people and work towards more supportive, connected community life.",
+        },
+        {
+          icon: "leaf",
+          title: "A thriving environment",
+          body: "Bring local communities into protecting and caring for the environment around them.",
+        },
+      ];
+
+      const values = [
+        {
+          title: "Led by community",
+          body: "Work with local knowledge, priorities and participation at the heart of every effort.",
+        },
+        {
+          title: "Rooted in dignity",
+          body: "Treat every person with respect, care and the freedom to shape their own future.",
+        },
+        {
+          title: "Built for the long term",
+          body: "Focus on education, opportunity and shared spaces that strengthen communities over time.",
+        },
+      ];
+
+      const photos = [
+        {
+          layout: "banner",
+          title: "A better tomorrow",
+          detail: "Our association, rooted in care for people and place.",
+          src: "banner-community.jpeg",
+          alt: "The association's emblem above a bright river valley and green hills.",
+        },
+        {
+          layout: "poster",
+          title: "Save environment, save tribal future",
+          detail: "Protecting forests and nurturing the next generation.",
+          src: "environment-poster.jpeg",
+          alt: "Environmental awareness poster showing people planting trees and caring for the land.",
+        },
+        {
+          layout: "planting",
+          title: "Planting hope",
+          detail: "Young people caring for a greener future.",
+          src: "environment-planting.jpeg",
+          alt: "Children planting saplings beside a forest stream under an environmental campaign message.",
+        },
+        {
+          layout: "community",
+          title: "Together for a better tomorrow",
+          detail: "A community across generations, looking ahead.",
+          src: "community-portrait.jpeg",
+          alt: "A young woman holding books, an older woman and a young man together outdoors.",
+        },
+      ];
+
+      const locationAddress =
+        "Harijanawada, Pynapuram - 524 346, Muthukur Mandal, SPSR Nellore District, Andhra Pradesh";
+      const mapSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(locationAddress)}`;
+      const mapDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(locationAddress)}`;
+      const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(locationAddress)}&z=14&output=embed`;
+
+      function App() {
+        const [menuOpen, setMenuOpen] = useState(false);
+
+        useEffect(() => {
+          const revealItems = document.querySelectorAll(".reveal");
+          if (!("IntersectionObserver" in window)) {
+            revealItems.forEach((element) => element.classList.add("is-visible"));
+            return undefined;
+          }
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: "0px 0px -24px 0px" },
+          );
+          revealItems.forEach((element) => observer.observe(element));
+          return () => observer.disconnect();
+        }, []);
+
+        useEffect(() => {
+          document.body.classList.toggle("menu-open", menuOpen);
+          return () => document.body.classList.remove("menu-open");
+        }, [menuOpen]);
+
+        const closeMenu = () => setMenuOpen(false);
+
+        return (
+          <>
+            <header className="site-header">
+              <div className="header-inner">
+                <a className="brand" href="#home" aria-label="Manasa Manaswi home" onClick={closeMenu}>
+                  <span className="brand-mark"><img className="brand-image" src="logo.jpeg" alt="Manasa Manaswi Girijana Abhyudaya Seva Samstha logo" /></span>
+                  <span className="brand-copy">
+                    <span className="brand-name">Manasa Manaswi Girijana Abhyudaya</span>
+                    <span className="brand-subtitle">Seva Samstha</span>
+                  </span>
+                </a>
+                <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
+                  <a href="#about" onClick={closeMenu}>Our purpose</a>
+                  <a href="#programs" onClick={closeMenu}>Focus areas</a>
+                  <a href="#values" onClick={closeMenu}>Our approach</a>
+                  <a href="#leadership" onClick={closeMenu}>Leadership</a>
+                  <a href="#gallery" onClick={closeMenu}>Community</a>
+                </nav>
+                <a className="header-cta" href="#contact">
+                  Connect with us <span className="button-arrow">↗</span>
+                </a>
+                <button
+                  className="menu-toggle"
+                  type="button"
+                  aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+                  aria-expanded={menuOpen}
+                  onClick={() => setMenuOpen((open) => !open)}
+                >
+                  <Icon name={menuOpen ? "close" : "menu"} />
+                </button>
+              </div>
+            </header>
+
+            <main id="main">
+              <section className="hero" id="home">
+                <div className="hero-inner">
+                  <div className="hero-copy">
+                    <span className="eyebrow">Together, for a brighter tomorrow</span>
+                    <h1>Rooted in community.<br />Growing <em>together.</em></h1>
+                    <p className="hero-description">
+                      Working alongside Girijana communities to support cultural, educational and social wellbeing—with dignity, opportunity and care.
+                    </p>
+                    <div className="hero-actions">
+                      <a className="button-primary" href="#programs">Explore our focus <span className="button-arrow">↗</span></a>
+                      <a className="button-outline" href="#about">Who we are</a>
+                    </div>
+                    <div className="hero-note">
+                      <span className="note-icon"><Icon name="sprout" /></span>
+                      <span>Community-led work, guided by care<br />and a belief in shared progress.</span>
+                    </div>
+                  </div>
+                  <div className="hero-visual" aria-label="Rotating 3D Earth with orbiting rings symbolising global community care">
+                    <div className="visual-halo" />
+                    <ThreeArtwork />
+                    <div className="location-pill"><Icon name="pin" /> Pynapuram · Andhra Pradesh</div>
+                    <div className="visual-caption">
+                      <span className="caption-label">Our commitment</span>
+                      <strong>Opportunity that grows from within.</strong>
+                      <span>People, place and possibility.</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section className="intro-band" id="about">
+                <div className="intro-band-inner reveal">
+                  <span className="intro-label">A shared purpose</span>
+                  <p className="intro-copy">
+                    “To nurture the cultural, educational and social wellbeing of communities—and help every person move forward with dignity.”
+                  </p>
+                </div>
+              </section>
+
+              <section className="section" id="programs">
+                <div className="section-inner">
+                  <div className="section-heading reveal">
+                    <div>
+                      <span className="eyebrow">Where we focus</span>
+                      <h2>Small steps, <em>lasting change.</em></h2>
+                    </div>
+                    <p className="section-lead">
+                      Our memorandum sets out a broad, people-first purpose. These focus areas reflect that commitment and can grow with community priorities.
+                    </p>
+                  </div>
+                  <div className="programs-grid">
+                    {programs.map((program, index) => (
+                      <article className="program-card reveal" key={program.title} style={{ transitionDelay: `${(index % 3) * 65}ms` }}>
+                        <span className="program-icon"><Icon name={program.icon} /></span>
+                        <h3>{program.title}</h3>
+                        <p>{program.body}</p>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              <section className="section story-section" id="values">
+                <div className="section-inner story-grid">
+                  <div className="story-copy reveal">
+                    <span className="eyebrow">Our approach</span>
+                    <h2>Progress is strongest when <em>everyone belongs.</em></h2>
+                    <p>
+                      Manasa Manaswi Girijana Abhyudaya Seva Samstha is an association committed to the wellbeing of people and communities. We believe meaningful work begins with listening, grows through cooperation and lasts when local people can shape it.
+                    </p>
+                    <a className="button-outline" href="#contact">Start a conversation <span className="button-arrow">↗</span></a>
+                  </div>
+                  <div className="values-panel reveal">
+                    <p className="values-title">What guides our work</p>
+                    {values.map((value, index) => (
+                      <div className="value-row" key={value.title}>
+                        <span className="value-number">0{index + 1}</span>
+                        <div>
+                          <h3>{value.title}</h3>
+                          <p>{value.body}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              <section className="section leadership-section" id="leadership" aria-labelledby="leadership-heading">
+                <div className="section-inner">
+                  <div className="section-heading reveal">
+                    <div>
+                      <span className="eyebrow">Our leadership</span>
+                      <h2>Leadership with <em>purpose.</em></h2>
+                    </div>
+                    <p className="section-lead">
+                      Guiding the Samstha’s mission and supporting community-centred work.
+                    </p>
+                  </div>
+                  <article className="leadership-card reveal">
+                    <div className="leadership-photo">
+                      <img
+                        src="sripathi-ramu.jpeg"
+                        alt="Portrait of Sripathi Ramu"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div className="leadership-content">
+                      <span className="leadership-badge">Association leadership · 01</span>
+                      <h3 id="leadership-heading">SRIPATHI. RAMU</h3>
+                      <p className="leadership-title">Founder and President <span>· Leadership &amp; community development</span></p>
+                      <p className="leadership-bio">
+                        As Founder and President, Sripathi Ramu guides the Samstha’s mission, supports its organisational leadership and represents its commitment to community wellbeing.
+                      </p>
+                      <span className="responsibility-label">Role responsibilities</span>
+                      <ul className="responsibility-list">
+                        <li>Mission &amp; strategy</li>
+                        <li>Organisational leadership</li>
+                        <li>Community representation</li>
+                      </ul>
+                    </div>
+                  </article>
+                  <article className="secretary-card reveal">
+                    <div className="secretary-content">
+                      <span className="secretary-label">Association leadership · 02</span>
+                      <h3>ANAM. NAVEEN</h3>
+                      <p className="secretary-title">Secretary</p>
+                      <p className="secretary-bio">
+                        As Secretary, Anam Naveen supports clear communication, meeting coordination and the careful organisation of records to help the Samstha’s work run smoothly.
+                      </p>
+                      <div className="secretary-duties" aria-label="Secretary responsibilities">
+                        <span>Meeting coordination</span>
+                        <span>Documentation</span>
+                        <span>Communication &amp; reporting</span>
+                      </div>
+                    </div>
+                    <div className="secretary-photo">
+                      <img
+                        src="anam-naveen.jpeg"
+                        alt="Portrait of Anam Naveen"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  </article>
+                  <article className="leadership-card leadership-card--alternate reveal">
+                    <div className="leadership-photo">
+                      <img
+                        src="dasari-kranthi.jpeg"
+                        alt="Portrait of Dasari Kranthi"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div className="leadership-content">
+                      <span className="leadership-badge">Association leadership · 03</span>
+                      <h3>DASARI.KRANTHI</h3>
+                      <p className="leadership-title">Treasurer <span>· Finance &amp; administration</span></p>
+                      <p className="leadership-bio">
+                        As Treasurer, Dasari Kranthi supports the Samstha’s financial administration, maintains clear records and helps oversee responsible stewardship of funds.
+                      </p>
+                      <span className="responsibility-label">Treasury responsibilities</span>
+                      <ul className="responsibility-list">
+                        <li>Financial record-keeping</li>
+                        <li>Treasury oversight</li>
+                        <li>Transparent accounting</li>
+                      </ul>
+                    </div>
+                  </article>
+                  <article className="committee-card reveal">
+                    <div className="committee-photo">
+                      <img
+                        src="baddipudi-yedukondalu.jpeg"
+                        alt="Portrait of Baddipudi Yedukondalu"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div className="committee-content">
+                      <span className="committee-badge">Executive committee · 04</span>
+                      <h3 className="committee-name">BADDIPUDI.<br />YEDUKONDALU</h3>
+                      <p className="committee-title">EC Member <span>· Executive Committee Member</span></p>
+                      <p className="committee-bio">
+                        As an EC Member, Baddipudi Yedukondalu contributes to committee discussions and supports the Samstha’s programmes and community priorities.
+                      </p>
+                      <ul className="responsibility-list committee-responsibilities">
+                        <li>Committee participation</li>
+                        <li>Programme support</li>
+                        <li>Community coordination</li>
+                      </ul>
+                    </div>
+                  </article>
+                  <article className="committee-card committee-card--alternate reveal">
+                    <div className="committee-photo">
+                      <img
+                        src="basireddy-mahesh.jpeg"
+                        alt="Portrait of Basireddy Mahesh"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div className="committee-content">
+                      <span className="committee-badge">Executive committee · 05</span>
+                      <h3 className="committee-name">BASIREDDY.<br />MAHESH</h3>
+                      <p className="committee-title">EC Member <span>· Executive Committee Member</span></p>
+                      <p className="committee-bio">
+                        As an EC Member, Basireddy Mahesh contributes to committee discussions and supports the Samstha’s programmes and community priorities.
+                      </p>
+                      <ul className="responsibility-list committee-responsibilities">
+                        <li>Committee participation</li>
+                        <li>Programme support</li>
+                        <li>Community coordination</li>
+                      </ul>
+                    </div>
+                  </article>
+                  <article className="committee-card reveal">
+                    <div className="committee-photo">
+                      <img
+                        src="kunda-venkateswarlu.jpeg"
+                        alt="Portrait of Kunda Venkateswarlu"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div className="committee-content">
+                      <span className="committee-badge">Executive committee · 06</span>
+                      <h3 className="committee-name">KUNDA.<br />VENKATESWARLU</h3>
+                      <p className="committee-title">EC Member <span>· Executive Committee Member</span></p>
+                      <p className="committee-bio">
+                        As an EC Member, Kunda Venkateswarlu contributes to committee discussions and supports the Samstha’s programmes and community priorities.
+                      </p>
+                      <ul className="responsibility-list committee-responsibilities">
+                        <li>Committee participation</li>
+                        <li>Programme support</li>
+                        <li>Community coordination</li>
+                      </ul>
+                    </div>
+                  </article>
+                  <article className="committee-card committee-card--alternate reveal">
+                    <div className="committee-photo">
+                      <img
+                        src="baddipudi-syam.jpeg"
+                        alt="Portrait of Baddipudi Syam"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div className="committee-content">
+                      <span className="committee-badge">Executive committee · 07</span>
+                      <h3 className="committee-name">BADDIPUDI.<br />SYAM</h3>
+                      <p className="committee-title">EC Member <span>· Executive Committee Member</span></p>
+                      <p className="committee-bio">
+                        As an EC Member, Baddipudi Syam contributes to committee discussions and supports the Samstha’s programmes and community priorities.
+                      </p>
+                      <ul className="responsibility-list committee-responsibilities">
+                        <li>Committee participation</li>
+                        <li>Programme support</li>
+                        <li>Community coordination</li>
+                      </ul>
+                    </div>
+                  </article>
+                </div>
+              </section>
+
+              <section className="section gallery-section" id="gallery">
+                <div className="section-inner">
+                  <div className="section-heading reveal">
+                    <div>
+                      <span className="eyebrow">Stories from the community</span>
+                      <h2>Real people. <em>A greener future.</em></h2>
+                    </div>
+                    <p className="section-lead">
+                      From community wellbeing to caring for the environment, these images reflect a shared hope for a brighter tomorrow.
+                    </p>
+                  </div>
+                  <div className="gallery-grid">
+                    {photos.map((photo, index) => (
+                      <figure className={`photo-card photo-card--${photo.layout} reveal`} key={photo.src}>
+                        <div className="photo-frame">
+                          <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+                        </div>
+                        <figcaption className="photo-caption">
+                          <span className="photo-index">{String(index + 1).padStart(2, "0")}</span>
+                          <div>
+                            <strong>{photo.title}</strong>
+                            <span>{photo.detail}</span>
+                          </div>
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              <section className="contact-section" id="contact">
+                <div className="section-inner">
+                  <div className="contact-card reveal">
+                    <div className="contact-copy">
+                      <span className="eyebrow">Let’s work together</span>
+                      <h2>Good things begin with a conversation.</h2>
+                      <p>Interested in learning more, supporting the work or connecting with the association? Reach out and start a conversation.</p>
+                    </div>
+                    <a className="button-primary contact-action" href="#location">See our address &amp; map <span className="button-arrow">↗</span></a>
+                  </div>
+                </div>
+              </section>
+
+              <section className="location-section" id="location" aria-labelledby="location-title">
+                <div className="section-inner">
+                  <div className="location-card reveal">
+                    <div className="location-copy">
+                      <span className="eyebrow">Visit our office</span>
+                      <h2 id="location-title">Find us in Pynapuram.</h2>
+                      <address className="location-address">
+                        Harijanawada<br />
+                        Pynapuram – 524 346<br />
+                        Muthukur Mandal<br />
+                        SPSR Nellore District, Andhra Pradesh
+                      </address>
+                      <p className="location-area">Working to support communities across India.</p>
+                      <a className="button-primary" href={mapDirectionsUrl} target="_blank" rel="noopener noreferrer">
+                        Get directions <span className="button-arrow">↗</span>
+                      </a>
+                    </div>
+                    <div className="map-frame">
+                      <iframe
+                        title="Map for Manasa Manaswi Girijana Abhyudaya Seva Samstha in Pynapuram"
+                        src={mapEmbedUrl}
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        allowFullScreen
+                      />
+                      <a className="map-open-link" href={mapSearchUrl} target="_blank" rel="noopener noreferrer">
+                        <Icon name="pin" /> Open map
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </main>
+
+            <footer className="site-footer" id="footer-address">
+              <div className="footer-inner">
+                <div className="footer-main">
+                  <div>
+                    <div className="footer-brand">
+                      <span className="brand-mark"><img className="brand-image" src="logo.jpeg" alt="Manasa Manaswi Girijana Abhyudaya Seva Samstha logo" /></span>
+                      <div>
+                        <p className="footer-brand-name">Manasa Manaswi Girijana Abhyudaya Seva Samstha</p>
+                        <p className="footer-description">Working for cultural, educational and social wellbeing—with communities, for communities.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="footer-column">
+                    <h3>Explore</h3>
+                    <a href="#about">Our purpose</a>
+                    <a href="#programs">Focus areas</a>
+                    <a href="#values">Our approach</a>
+                    <a href="#leadership">Leadership</a>
+                    <a href="#gallery">Community</a>
+                  </div>
+                  <div className="footer-column">
+                    <h3>Our address</h3>
+                    <p>Harijanawada, Pynapuram – 524 346<br />Muthukur Mandal<br />SPSR Nellore District, Andhra Pradesh</p>
+                    <p>Working to support communities across India.</p>
+                    <a href={mapSearchUrl} target="_blank" rel="noopener noreferrer">Open address in Google Maps ↗</a>
+                  </div>
+                </div>
+                <div className="footer-bottom">
+                  <span>© {new Date().getFullYear()} Manasa Manaswi Girijana Abhyudaya Seva Samstha</span>
+                  <span>Built on dignity, care and shared purpose.</span>
+                </div>
+              </div>
+            </footer>
+          </>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+  </body>
+</html>
